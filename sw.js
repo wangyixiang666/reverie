@@ -5,7 +5,8 @@ self.oninstall=e=>e.waitUntil(self.skipWaiting());
 self.onactivate=e=>e.waitUntil((async()=>{
  await self.clients.claim();
  const c=await caches.open(cacheName);
- const start=await fetch(originPath+'play.html',{cache:'force-cache'});
+ const active=(await self.clients.matchAll({type:'window'})).find(w=>w.url.startsWith(originPath));
+ const start=await fetch(active?.url||originPath+'play.html',{cache:'force-cache'});
  if(start.ok)await c.put(originPath+'play.html',start)
 })().catch(()=>{}));
 self.onfetch=event=>{
@@ -23,7 +24,7 @@ self.onfetch=event=>{
       if(res.status===200)event.waitUntil(c.put(key,res.clone()).catch(()=>{}));
       return res.status!==200&&saved?saved:res;
    }).catch(e=>{if(saved)return saved;throw e});
-   if(home&&saved){
+   if(home&&saved&&!new URL(r.url).searchParams.has('refresh')){
      event.waitUntil(download);return saved
    }
    return download;

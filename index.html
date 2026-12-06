@@ -4,6 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#393566"><meta name="description" content="月光落进梦境衣橱，挑一袭礼裙，赴一场舞会。">
 <meta name="application-name" content="ReverieAtelier"><meta name="edition" content="ReverieInstant"><title>月下绮梦 · Rêverie</title>
+<script>
+// Prepare the silent mixer while the rest of the document is arriving.
+try{
+  if(!document.hidden && JSON.parse(localStorage.getItem('reverie.2'))?.song!==false){
+    window.luneAudio=new (window.AudioContext||window.webkitAudioContext)();
+    if(luneAudio.state==='running')luneAudio.suspend().catch(()=>{});
+  }
+}catch{}
+</script>
 <link rel="icon" href="data:image/webp;base64,UklGRsgCAABXRUJQVlA4WAoAAAAQAAAALAAAGAAAQUxQSDgBAAARV6CgbRs2VRDt/omIgPGn/DITUq1tTyTpa+52w+BKDSkmyeC51CyDYiq1DHHDM7ENSd7brKrduoSI/k+A/rFvVMV+SQrqUCnkFSSFzDpWiugb+GYGBv6v74bj2Nl6Xl/WF7AWkqw+3ZQzOsljePmOasZF3a9luIY8DflGajY0u4xI6zuhOudZLXX2d0rq61FrY1eiAL8BjIPpWQeVDvDH/iKkCOYm8UD1HGCmz62l9sNoBGBLUap1ycs28AgqAZhRXwBmnPVdoHfHJMC49A1IXPwVwKzzGzBlqU26cou5xzbbALYi+ScBG/bh9GUIcbiHF92mZN54H1+Tf0T49K0l3XXwwP0fMHcBCFw1pfYt5nhxQPpmyuqbP/iNdRXpFbslpaNpZa67l5JexcotZ+kskRQd5+WfTUhWUDggagEAADAIAJ0BKi0AGQA+1WClTqgloyIlbmEAGolsALUXQsCYUeEfLEp2rdgXBZjbxub5rokLerjk/8zmVrRK2fMETrDEb4iOYSsLx+ZwAPnYmyIwz1DBJQ8mzI+d0+yNbiJ5ZH302yfub9Ip/dzKDsSDokRfGnXuvCjuTv9uwT6jPRr9OqcuvCq3CUeLD6gvUugvTgjIZJjizTkZ3VXajkPOmMmwXi+02oBas7anosg/+/KD0hZQkXnGg20h8kL67opnLTaMvFp/f3iQj3mOyJVg52azdOaUOz+xn+27RNCwOZ65rb7TYbcyvFg+rsv/GLPM8BtlDOeYYHUzH7OnM2n6vFBfg69cBRpA1xKnauiJnu+HVAzOBYK3KuaTkc7ckjH8CE8dc12RcYz7EKHInggw0jGlN86r/3PjqW1BZhM/pIfVlPYh5JJes9o0vqqR2k8VlAJ6uLU04eDYaKbhu/nuYVVQq2a0AO9dYAAA">
 <style>@font-face{font-family:silk;src:url(a/silk.woff2?v=87038bf072);font-weight:200 900;font-display:swap}
 @font-face{font-family:song;src:url(a/song.woff2?v=2365dfe81a);font-display:swap}
@@ -1124,7 +1133,7 @@ async function portrait(o,W=1560,H=2160){
       blurred = false;
       if (!context && !player) {
         try {
-          context = new (window.AudioContext || window.webkitAudioContext)();
+          context = window.luneAudio || new (window.AudioContext || window.webkitAudioContext)();
           master = context.createGain();
           master.gain.value = 0;
           master.connect(context.destination);
